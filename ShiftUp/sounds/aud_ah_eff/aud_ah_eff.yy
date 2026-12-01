@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"aud_ah_eff",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":1.3498186,
+  "exportDir":"",
+  "name":"aud_ah_eff",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"aud_ah_eff.mp3",
+  "volume":1.0,
+}

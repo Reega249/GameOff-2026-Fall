@@ -1,0 +1,1 @@
+other.health_points = other.full_health

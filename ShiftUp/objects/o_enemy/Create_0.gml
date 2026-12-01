@@ -19,7 +19,8 @@ e_friction = 0.5;
 flash_alpha = 0;
 flash_colour = c_aqua
 // collision map
-tilemap = layer_tilemap_get_id("place");
+tile_collision =  layer_tilemap_get_id("place");
+ tilemap = [tile_collision, o_tunnelspace, o_breakable_wall]
 // self sprite storage
 self_sprite = e_charger_s;
 destroyed_sprite = e_destroyed_s;
@@ -33,6 +34,8 @@ special = keyboard_check(ord("E"));
 handler = shader_get_uniform(shGlow, "intensity");
 
 value = 0.0;
+// elec particles
+elec_part = elec_particle_big_s;
 // STATE MACHINE
 // controls enemy behavior
 enum e_state{
@@ -59,14 +62,18 @@ function possession_movement() {
 }
 function dmg() {
 	if (other.image_xscale == -1) {
+		velo_x = 0
 	velo_x -= knock_backx;
 	}
 	else {
+		velo_x = 0
 		velo_x += knock_backx;
 	}
 	velo_y -= knock_backy;
 	if (!hit) {
-		hp -= other.dmg;
+		audio_play_sound(aud_dmg_eff,2,false);
+		//hp -= other.damage;
+		hp -= 1;
 		hit = true;
 		alarm[0] = hit_timer;
 	}
@@ -76,6 +83,22 @@ function dmg() {
 		effect_create_depth(90,ef_ellipse,x,y, 3,c_aqua);
 	}
 	flash_alpha = 1;
+}
+function dmgOblit() {
+	if (other.image_xscale == -1) {
+		velo_x = 0
+		velo_x -= knock_backx;
+	}
+	else {
+		velo_x = 0
+		velo_x += knock_backx + 10;
+	}
+	hit = true;
+	alarm[0] = hit_timer;
+	velo_y -= knock_backy;
+	state = e_state.destroyed;
+	sprite_index = destroyed_sprite;
+	effect_create_depth(90,ef_ellipse,x,y, 3,c_aqua);
 }
 
 function special_function() {

@@ -27,3 +27,7 @@ else if (state == e_state.destroyed) {
 		shader_reset();
 	}
 }
+
+if (state == e_state.possessed) {
+	draw_sprite_ext(elec_part,image_index,x,y,image_xscale,image_yscale,image_angle,c_white,1);
+}

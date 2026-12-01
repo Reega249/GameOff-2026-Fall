@@ -21,11 +21,10 @@ switch(state) {
 	
 	case e_state.destroyed:
 	var grounded = place_meeting(x,y+1,tilemap);
-
+	velo_x = lerp(velo_x, 0, 0.1);
 	if (!grounded) {
 		velo_y += e_grav;
 	}
-	show_debug_message(grounded);
 	break;
 	
 }

@@ -1,11 +1,11 @@
 {
   "$GMSprite":"v2",
   "%Name":"e_crawler_s",
-  "bboxMode":0,
+  "bboxMode":2,
   "bbox_bottom":31,
   "bbox_left":1,
   "bbox_right":30,
-  "bbox_top":19,
+  "bbox_top":18,
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,

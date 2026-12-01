@@ -14,8 +14,8 @@ switch(state) {
 	break;
 	
 	case p_state.possession:
-	possess_x = other.x;
-	possess_y = other.y;
+	possess_x = possession_target.x;
+	possess_y = possession_target.y;
 	break;
 	
 	case p_state.airborne:

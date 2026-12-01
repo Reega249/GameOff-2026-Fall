@@ -12,10 +12,10 @@ switch(state) {
 	break
 	
 	case e_state.possessed:
-		if (special) {
-		special_function();
-		}
 	possession_movement();
+	if (special) {
+		special_function();
+	}
 	
 	break
 	

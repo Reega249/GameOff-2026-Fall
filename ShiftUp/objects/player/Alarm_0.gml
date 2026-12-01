@@ -6,5 +6,5 @@ if (state != p_state.possession) {
 	else {
 		state = p_state.airborne;
 	}
-	velo_x = 0;
+	velo_x = move_speed * movement_dir;
 }

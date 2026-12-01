@@ -1,5 +1,6 @@
 // Inherit the parent event
 event_inherited();
+full_hp = 2;
 hp = 2;
 self_sprite = e_flier_s
 destroyed_sprite = e_destroyed_s;
@@ -9,17 +10,34 @@ flip = 1;
 start_y = y;
 waveHeight = 15;
 acel_y = 0;
+elec_part = elec_particle_s;
 function passive_movement() {
 	velo_x = max_speed * flip;
-	if (place_meeting(x + velo_x, y, tilemap)) {
+	if (place_meeting(x + velo_x, y, tilemap)) || ((place_meeting(x + velo_x, y, o_spark_wall))) {
+		velo_x = -velo_x
 		flip = -flip;
 	}
+	
 	velo_y = (sin(current_time/100) *2);
+	
+	//if (check_player_sensor()) {
+	//	if (player.x > x && image_xscale == -1) {
+	//		instance_create_depth(x+16,y,10,o_e_shot)
+	//	}
+	//	else if (player.x < x && image_xscale == 1) {
+	//		instance_create_depth(x-16,y,10,o_e_shot)
+	//	}
+	//}
 }
 
 function alert_movement() {
-	velo_x = 0;
-	velo_y = 0;
+	velo_x = max_speed * flip;
+	if (place_meeting(x + velo_x, y, tilemap)) || ((place_meeting(x + velo_x, y, o_spark_wall))) {
+		velo_x = -velo_x
+		flip = -flip;
+	}
+	
+	velo_y = (sin(current_time/100) *2);
 }
 
 function possession_movement() {

@@ -4,7 +4,7 @@ event_inherited();
 destroyed_sprite = e_destroyed_big_s;
 self_sprite = e_charger_s;
 // awareness rect
-
+damage = 4;
 x_r = 160;
 y_r = 32;
 state = e_state.passive;
@@ -57,11 +57,13 @@ function alert_movement() {
 function possession_movement() {
 	var right = keyboard_check(vk_right);
 	var left = keyboard_check(vk_left);
-	acel_x = (max_speed - abs(velo_x)) / 3;
-	var movement_dir = right - left;
-	velo_x += acel_x * movement_dir;
-	if (movement_dir == 0 && !special) {
-		velo_x = lerp(velo_x, 0, 0.1);
+	if (!special) {
+		acel_x = (max_speed - abs(velo_x)) / 3;
+		var movement_dir = right - left;
+		velo_x += acel_x * movement_dir;
+		if (movement_dir == 0 && !special) {
+			velo_x = lerp(velo_x, 0, 0.1);
+		}
 	}
 }
 

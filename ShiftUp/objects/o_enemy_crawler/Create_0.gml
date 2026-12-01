@@ -1,13 +1,19 @@
 // Inherit the parent event
 event_inherited();
+hp = 1;
+full_hp = 1;
 self_sprite = e_crawler_s
 destroyed_sprite = e_destroyed_s;
 // variable that determines which direction this guy goes in
 max_speed = 2;
 flip = 1;
+elec_part = elec_particle_s;
 function passive_movement() {
 	velo_x = 2 * flip;
 	if (place_meeting(x + velo_x, y, tilemap)) {
+		flip = -flip;
+	}
+	if (!place_meeting(x + velo_x, y + 16, tilemap)) {
 		flip = -flip;
 	}
 }

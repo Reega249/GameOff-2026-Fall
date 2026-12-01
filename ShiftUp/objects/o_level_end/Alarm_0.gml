@@ -1,0 +1,1 @@
+p_manager.end_game()
